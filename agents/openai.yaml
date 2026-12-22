@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Harness"
+  short_description: "Persist project state to the filesystem"
+  default_prompt: "Use $project-harness-skill to record this project's state, then continue the work."
