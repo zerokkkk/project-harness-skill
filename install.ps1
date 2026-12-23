@@ -45,7 +45,7 @@ try {
   Move-Item (Join-Path $tmp $name) $dest
   Write-Host "Installed $name to $dest"
 } finally {
-  [System.IO.Directory]::Delete($tmp, $true) -ErrorAction SilentlyContinue
+  try { [System.IO.Directory]::Delete($tmp, $true) } catch { }
 }
 
 Write-Host "Done. Point your project's AGENTS.md/CLAUDE.md at @project-harness-skill."
