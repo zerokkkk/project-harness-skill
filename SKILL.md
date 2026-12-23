@@ -95,12 +95,10 @@ Location: `overview/Overview.md`. Template: `assets/Overview.md`.
 It contains:
 
 1. Project structure.
-2. Overall plan and project parts.
-3. Current status of each part.
-4. Latest related Task.
-5. Important results and their locations.
-6. Current blockers and their causes.
-7. Next actions.
+2. Stage: a brief summary of each part's scope.
+3. Status: per part, its planned work (each item linked to the Task that
+   carries it out), progress, results, and blockers.
+4. Global results, blockers, and next actions.
 
 ### Project parts
 
@@ -112,39 +110,45 @@ Divide the project into meaningful parts or phases. Examples:
 A Part is a relatively stable component or stage of the project. A Task is a
 specific unit of work within a Part. Do not confuse the two.
 
+### Stage vs Status
+
+Keep the Stage and the Status distinct:
+
+- **Stage** is a short summary. One line per part describing what that part
+  covers, so a reader can grasp the shape of the project at a glance.
+- **Status** is where detail lives. Each part lists its Planned Work
+  (checkboxes), its current state (Status, Updated), Results, and Blockers.
+  Each Planned Work item links to the Task that carries it out, so the latest
+  Task for an item is read from its own line rather than tracked once per part.
+  Present Results and Blockers as sub-headings under the part, described in
+  enough detail to stand on their own; when a separate file already records
+  them, link to it instead of duplicating. This is what "how far along each
+  part is" is read from.
+
 ### Plan preservation
 
-The plan is maintained within the Overview. Plan items must not be silently
-deleted. When a plan item is no longer applicable:
+The Overview must always remain a useful summary. Do not require readers to
+inspect multiple files just to understand the overall project state. The
+concrete plan lives under each part's Status (Planned Work); the Stage section
+is only a summary.
+
+Part items must not be silently deleted. When a part item is no longer
+applicable:
 
 - Mark it CANCELLED, DEFERRED, or SUPERSEDED.
 - Briefly explain the reason in the Status section.
 - Preserve links to relevant Tasks or Decisions when applicable.
 
-When a plan item changes substantially, preserve enough of the previous
-description to understand the change. Completed historical work may be extracted
-into separate part records when the Overview becomes too large.
+When a part item changes substantially, preserve enough of the previous
+description to understand the change.
 
-### Overview expansion
+Move a part's detailed description into `overview/<part>.md`, keeping its
+summary, current status, latest Tasks, and important references in the Overview,
+in two cases:
 
-The Overview must always remain a useful summary. When a Part becomes too
-detailed, move its detailed description into `overview/<part>.md` and keep its
-summary, current status, latest Task, and important references in the Overview.
-Do not require readers to inspect multiple files just to understand the overall
-project state.
-
-### Updating the Overview
-
-Update the Overview when:
-
-- A Part changes status.
-- A significant Task is completed or blocked.
-- The plan is modified.
-- Important results are produced.
-- A blocker appears or is resolved.
-- The next work priority changes.
-
-The Updated date should reflect the latest meaningful update.
+1. The part becomes too detailed to keep inline.
+2. The part's work is completed history that no longer needs to stay in the
+   Overview.
 
 ## Task
 
@@ -306,6 +310,11 @@ unnecessarily.
 
 ## Workflow
 
+Proactively reach a shared understanding with the user, and update the records
+when that consensus is reached.
+
+The workflow below is a suggestion:
+
 Before substantial work:
 
 1. Read `overview/Overview.md`.
@@ -326,13 +335,3 @@ Before pausing or handing off:
 3. Update Overview to reflect the latest state.
 4. State the next actionable step and any blockers.
 
-## Completion and integrity
-
-- A Task is COMPLETED only on explicit user confirmation, or when all its
-  acceptance criteria pass. Execution stopping is not completion; distinguish
-  execution progress from verified completion.
-- A future agent should be able to resume by reading Overview and following its
-  links.
-- Never fabricate progress, decisions, test results, or user confirmations.
-- Prefer a small number of meaningful records; avoid redundant documentation and
-  deep nesting; keep current state easy to identify and conclusions traceable.

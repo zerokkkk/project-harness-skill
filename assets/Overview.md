@@ -10,29 +10,14 @@ Updated: YYYY-MM-DD
 - `data/`: ...
 - `docs/`: ...
 
-## 2. Plan
+## 2. Stage
 
-### Part 1: <Part Name>
+<A brief summary of the project's parts: one line each, describing what the
+part covers. Detailed planned work and progress live in Status. Add a Marker
+(CANCELLED, DEFERRED, or SUPERSEDED) when a part is no longer active.>
 
-Status: IN_PROGRESS
-
-Description:
-<What this part is intended to accomplish.>
-
-Planned Work:
-- [x] Completed item
-- [ ] Pending item
-- [ ] Another item
-
-### Part 2: <Part Name>
-
-Status: PENDING
-
-Description:
-...
-
-Planned Work:
-- [ ] ...
+- **Part 1: <Part Name>** (CANCELLED) - what this part is intended to accomplish.
+- **Part 2: <Part Name>** - what this part is intended to accomplish.
 
 ## 3. Status
 
@@ -42,24 +27,35 @@ Status: IN_PROGRESS
 
 Updated: YYYY-MM-DD
 
-Latest Task: [[T001]]
+Planned Work:
+- [x] Completed item - [[T001]]
+- [ ] Pending item - [[T002]]
+- [ ] Another item (no Task yet)
 
-Result:
-<Brief summary of the current results.>
+#### Results
 
-Blockers:
-- ...
+<Detailed summary of the current results and how far along this part is. When a
+separate file records this, link it instead of duplicating: [[...]].>
+
+#### Blockers
+
+- <Detailed blocker and its cause.>
 
 ### Part 2: <Part Name>
 
 Status: PENDING
 
-Latest Task: None
+Updated: YYYY-MM-DD
 
-Result:
+Planned Work:
+- [ ] ...
+
+#### Results
+
 Not started.
 
-Blockers:
+#### Blockers
+
 None.
 
 ### Plan Changes
