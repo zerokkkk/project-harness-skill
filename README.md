@@ -1,6 +1,6 @@
 # project-harness-skill
 
-> A Codex skill that keeps **project state on the filesystem** — plans, tasks, decisions, knowledge, and auxiliary tests — so work survives sessions, agents, and interruptions, and stays readable by humans without any specific AI tool.
+> A lightweight skill that keeps **project state on the filesystem** — plans, tasks, decisions, knowledge, and auxiliary tests — so work survives sessions, agents, and interruptions, and stays readable by humans, agent-agnostic.
 
 ## Why this exists
 
@@ -27,11 +27,21 @@ Conventions and templates are described in [`SKILL.md`](SKILL.md); record templa
 
 ## Install
 
-Copy this repository into your Codex skills directory:
+Downloads the packaged skill from the latest [release](https://github.com/zerokkkk/project-harness-skill/releases/latest) into your agent's skills directory (for Codex, `~/.codex/skills/`).
 
-```bash
-git clone https://github.com/zerokkkk/project-harness-skill ~/.codex/skills/project-harness-skill
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/zerokkkk/project-harness-skill/main/install.ps1 | iex
 ```
+
+**Linux / macOS:**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/zerokkkk/project-harness-skill/main/install.sh | sh
+```
+
+By default this installs to `~/.codex/skills/`. Set `PROJECT_HARNESS_INSTALL_DIR` to choose another skills directory (other agents use their own location).
 
 Then point your project's `AGENTS.md` (or `CLAUDE.md`) at it, e.g.:
 
