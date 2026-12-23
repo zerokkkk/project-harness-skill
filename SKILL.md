@@ -311,7 +311,7 @@ unnecessarily.
 ## Workflow
 
 Proactively reach a shared understanding with the user, and update the records
-when that consensus is reached.
+when that consensus is reached and before doing anything else.
 
 The workflow below is a suggestion:
 
