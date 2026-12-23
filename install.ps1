@@ -28,11 +28,10 @@ try {
   Invoke-WebRequest $a.browser_download_url -OutFile $zip
 
   $sum = $release.assets | Where-Object { $_.name -eq ($asset + '.sha256') } | Select-Object -First 1
-  if ($sum) {
-    Invoke-WebRequest $sum.browser_download_url -OutFile "$zip.sha256"
-    $expected = ((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
-  }
+  if (-not $sum) { throw "Missing checksum asset ($asset.sha256)." }
+  Invoke-WebRequest $sum.browser_download_url -OutFile "$zip.sha256"
+  $expected = ((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
+  if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
 
   Expand-Archive -Path $zip -DestinationPath $tmp -Force
 

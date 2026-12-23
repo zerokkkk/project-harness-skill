@@ -29,15 +29,14 @@ say "==> downloading $tag $ASSET"
 curl -fsSL "$url" -o "$tmp/$ASSET" || die "download failed -- does $tag ship $ASSET?"
 
 sum_url="https://github.com/$REPO/releases/download/$tag/$ASSET.sha256"
-if curl -fsSL "$sum_url" -o "$tmp/$ASSET.sha256" 2>/dev/null; then
-  expected="$(awk 'NR == 1 {print $1}' "$tmp/$ASSET.sha256")"
-  if command -v sha256sum >/dev/null 2>&1; then
-    actual="$(sha256sum "$tmp/$ASSET" | awk '{print $1}')"
-  else
-    actual="$(shasum -a 256 "$tmp/$ASSET" | awk '{print $1}')"
-  fi
-  [ "$expected" = "$actual" ] || die "checksum mismatch"
+curl -fsSL "$sum_url" -o "$tmp/$ASSET.sha256" || die "missing checksum asset ($ASSET.sha256)"
+expected="$(awk 'NR == 1 {print $1}' "$tmp/$ASSET.sha256")"
+if command -v sha256sum >/dev/null 2>&1; then
+  actual="$(sha256sum "$tmp/$ASSET" | awk '{print $1}')"
+else
+  actual="$(shasum -a 256 "$tmp/$ASSET" | awk '{print $1}')"
 fi
+[ "$expected" = "$actual" ] || die "checksum mismatch"
 
 tar -xzf "$tmp/$ASSET" -C "$tmp" || die "extraction failed"
 
