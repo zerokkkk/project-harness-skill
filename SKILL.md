@@ -79,8 +79,10 @@ It should contain:
 
 1. What the project ultimately aims to achieve and what problem it solves.
 2. The background information necessary to understand and advance the project.
-3. A pointer to the Harness, e.g. "Use `@project-harness-skill` to manage
-   persistent project context and progress."
+3. A pointer to the Harness that also states when to consult it, e.g.
+   "At the start of every session and after context compaction, review
+   `@project-harness-skill` and use it to manage persistent project context
+   and progress."
 4. Project-specific conventions, constraints, and requirements.
 
 Add entries as they become relevant rather than pre-filling every category.
@@ -317,15 +319,15 @@ The workflow below is a suggestion:
 
 Before substantial work:
 
-1. Read `overview/Overview.md`.
+1. review `@project-harness-skill` and `overview/Overview.md`.
 2. Identify the relevant part.
 3. Inspect its latest Task and related records.
 4. Check associate Decisions and Knowledge before assuming or repeating research.
 
 During work:
 
-- Maintain the current Task's Progress.
-- Record important Decisions; preserve reusable Knowledge.
+- Continuously maintain the current Task's Progress. Record meaningful results as soon as they are obtained, and document repeated failures immediately rather than waiting for the next milestone.
+- Record important Decisions, including pending ones; preserve reusable Knowledge.
 - Create auxiliary Tests when independent verification is needed.
 
 Before pausing or handing off:
