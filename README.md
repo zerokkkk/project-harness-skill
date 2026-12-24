@@ -46,7 +46,8 @@ By default this installs to `~/.codex/skills/`. Set `PROJECT_HARNESS_INSTALL_DIR
 Then point your project's `AGENTS.md` (or `CLAUDE.md`) at it, e.g.:
 
 ```text
-Use `@project-harness-skill` to manage persistent project context and progress.
+At the start of every session and after context compaction, review
+`@project-harness-skill` and use it to manage persistent project context and progress.
 ```
 
 On first use the agent creates `.agent/project-harness/` and starts filling it in.

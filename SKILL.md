@@ -19,10 +19,8 @@ Keep management records separate from project deliverables.
 - Producing reusable knowledge worth keeping.
 - Resuming or handing off work.
 
-Do not over-document trivial operations. Create or update a record only when
-meaningful information is produced.
-
 ## Directory structure
+Example structure:
 
 ```text
 .agent/
@@ -37,9 +35,6 @@ meaningful information is produced.
     ├── knowledge/
     └── test/
 ```
-
-Create directories and files only when needed. Do not create empty placeholders
-just to match this structure.
 
 ## Record types
 
@@ -319,7 +314,7 @@ The workflow below is a suggestion:
 
 Before substantial work:
 
-1. review `@project-harness-skill` and `overview/Overview.md`.
+1. Review `@project-harness-skill` and `overview/Overview.md`.
 2. Identify the relevant part.
 3. Inspect its latest Task and related records.
 4. Check associate Decisions and Knowledge before assuming or repeating research.
