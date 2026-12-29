@@ -83,6 +83,17 @@ It should contain:
 Add entries as they become relevant rather than pre-filling every category.
 Keep the file to durable guidance; record ongoing progress in the Harness.
 
+The skill ships reusable prompts under `prompts/`:
+
+- `prompts/init-project.md` — initialize the Harness for a project: survey
+  the project, interview the user to clarify requirements, then create
+  `AGENTS.md` and the Overview, archiving pre-existing material.
+- `prompts/tidy-project.md` — audit documents for contradictions caused by
+  stale updates (between documents, and between documents and the project).
+
+Use them when starting work on a project or when the user asks to tidy or
+reconcile project documentation.
+
 ## Overview
 
 The Overview is the primary entry point for understanding the project.
